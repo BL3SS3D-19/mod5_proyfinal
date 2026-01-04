@@ -16,6 +16,12 @@ afterAll(async () => {
     await mongoose.connection.close();
 })
 
+afterEach(async () => {
+    await mongoose.connection.db.dropDatabase();
+})
+
+
+
 //Tests Unitarios
 
 describe('Test de la ruta GET /api/hello', () => {

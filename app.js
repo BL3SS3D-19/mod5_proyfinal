@@ -4,12 +4,12 @@ const User = require("./user");
 app.use(express.json());
 
 app.get('/api/hello', (req, res) => {
-    res.send("Hello World");
+    res.json({ message: "Hello World" });
 });
 
 app.post('/api/echo/', (req, res) => {
     const mensaje = req.body;
-    res.send(mensaje);
+    res.json({ mensaje });
 })
 
 app.post('/api/users', async (req, res) => {
